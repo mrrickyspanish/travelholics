@@ -1,6 +1,23 @@
-# Travelholics - Cruise Planning Landing Page
+# Travelholics cruise planning platform
 
-Expert cruise planning website for Travelholics, specializing in Royal Caribbean cruises and family/group travel.
+Travelholics brings Yolanda Harris’s cruise expertise, group planning and traveler follow-up into one website. An organizer starts a group inquiry. Once a trip is published, each traveling party can submit its own request through the Trip Hub.
+
+## How group planning works
+
+| Step | What happens |
+| --- | --- |
+| Organizer asks for help | The intake records the planning stage, group size, contact preference and any known sailing details. It saves the inquiry before attempting a receipt and an internal notification. |
+| A party requests a cabin | The party enters the published trip using its access code and submits contact details, party size and cabin preference. A repeat request preserves the status of a party the agency is already helping. |
+| Yolanda records the booking | An administrator updates the party. Its first transition into a booked state records the timestamp and triggers a welcome email. A submitted request alone does not confirm a booking. |
+| Follow-up comes due | The reminder job checks for requests left at submitted for 48 hours and for applicable trip deadlines. A log records successful reminders. |
+
+[Organizer intake](app/api/group-cruise-inquiries/route.ts) · [Party request](app/api/group-trips/%5Bslug%5D/booking-request/route.ts) · [Booking status](app/api/admin/group-trips/%5Bid%5D/parties/%5BpartyId%5D/route.ts) · [Reminders](app/api/cron/group-trip-reminders/route.ts)
+
+## How people find Yolanda and stay in touch
+
+Cruise School and Daily Cruise News give travelers a way to discover Yolanda’s advice. A traveler can request a guide, claim a Duck Hunt reward or bring a group planning question directly to the agency. The Duck Hunt claim captures shipping details and affirmative email consent. The email scheduler uses interests, consent and send history to select the next eligible step in the welcome, Duck Hunt or guide series. A scan, a subscription, an inquiry and a recorded booking measure different actions.
+
+[Duck Hunt claims](app/api/duck-hunt/claim/route.ts) · [Guide access](app/api/guides/unlock/route.ts) · [Email campaigns](app/api/cron/email-campaigns/route.ts)
 
 ## 🎨 Brand Colors
 
@@ -14,7 +31,7 @@ Expert cruise planning website for Travelholics, specializing in Royal Caribbean
 
 ## 🛠 Tech Stack
 
-- **Framework**: Next.js 15 with App Router
+- **Framework**: Next.js 16 with App Router
 - **Language**: TypeScript
 - **Styling**: Tailwind CSS with custom color palette
 - **Animations**: Framer Motion
@@ -248,8 +265,8 @@ vercel
 2. Navigate to Table Editor → `cruise_inquiries`
 3. View all submissions with timestamps
 
-### Option 2: Build Admin Dashboard (Future)
-Create a simple admin page with authentication to view and manage inquiries.
+### Group trip administration
+Use the [group trip dashboard](app/admin/group-trips/page.tsx) to manage group trips and their traveling parties.
 
 ## 🎯 Key Features
 
