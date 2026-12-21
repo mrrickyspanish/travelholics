@@ -5,6 +5,7 @@ import { supabase } from "@/lib/supabase";
 import { buildFallbackMailto, sendFormEmail } from "@/lib/form-email";
 import { ArrowRight, CheckCircle } from "lucide-react";
 import { appendLeadAttribution } from "@/lib/lead-attribution";
+import { track } from "@/lib/analytics";
 
 const DESTINATION_OPTIONS = ["Caribbean", "Alaska", "Mediterranean", "Bahamas", "Mexico / Mexican Riviera", "Hawaii", "Bermuda", "Europe (River Cruise)", "Not Sure Yet"];
 const TIMING_OPTIONS = ["Within 3 months", "3–6 months", "6–12 months", "1–2 years", "Just exploring options"];
@@ -80,6 +81,7 @@ export const ContactForm = () => {
         if (error) console.warn("Supabase insert failed, continuing:", error);
       }
       await sendFormEmail({ formType: "contact", name: fullName, email: formData.email, phone: formData.phone, message: `Destination: ${formData.destination}\nTiming: ${formData.timing}\n\n${inquiryMessage}` });
+      track("inquiry_submit", { form: "contact" });
       setIsSuccess(true);
       setFormData(EMPTY_FORM);
       setWebsite("");

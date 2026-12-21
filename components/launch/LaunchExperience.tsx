@@ -29,6 +29,7 @@ import {
 import { useLiveStatus } from '@/hooks/useLiveStatus';
 import { TIKTOK_LIVE_URL } from '@/lib/liveSchedule';
 import wordmarkStyles from '@/components/travelholics-wordmark.module.css';
+import { track as trackGtm, trackThenLeave } from '@/lib/analytics';
 
 export type LaunchIcon =
   | 'compass'
@@ -201,13 +202,14 @@ export default function LaunchExperience({ config }: { config: LaunchConfig }) {
       track('go_exit', { id, href });
 
       if (isExternal(href)) {
-        window.location.assign(href);
+        trackThenLeave('go_exit', { link_id: id, link_url: href }, () => window.location.assign(href));
         return;
       }
 
       // A second tap while the wipe is running would queue a duplicate push.
       if (leaving) return;
 
+      trackGtm('go_exit', { link_id: id, link_url: href });
       setLeaving(href);
       navTimer.current = window.setTimeout(
         () => router.push(href),
@@ -373,7 +375,10 @@ export default function LaunchExperience({ config }: { config: LaunchConfig }) {
                 href={item.href}
                 target={item.href.startsWith('http') ? '_blank' : undefined}
                 rel={item.href.startsWith('http') ? 'noreferrer' : undefined}
-                onClick={() => track('go_exit', { id: `social-${item.label}`, href: item.href })}
+                onClick={() => {
+                  track('go_exit', { id: `social-${item.label}`, href: item.href });
+                  trackGtm('go_exit', { link_id: `social-${item.label}`, link_url: item.href });
+                }}
                 className="flex min-h-[4.5rem] flex-col items-center justify-center gap-1.5 rounded-2xl border border-[#E5D2B3]/55 text-sm font-semibold text-ink/72 shadow-[0_10px_28px_rgba(74,53,28,0.07)] backdrop-blur-xl transition-colors hover:text-[var(--launch-accent)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-coral"
                 style={{ backgroundColor: SURFACE.social }}
                 whileHover={reduceMotion ? undefined : { y: -4 }}
@@ -508,7 +513,10 @@ function LiveRail({
         href={href}
         target="_blank"
         rel="noreferrer"
-        onClick={() => track('go_exit', { id: 'live-now', href })}
+        onClick={() => {
+          track('go_exit', { id: 'live-now', href });
+          trackGtm('go_exit', { link_id: 'live-now', link_url: href });
+        }}
         className={className}
       >
         {content}

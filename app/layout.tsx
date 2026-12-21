@@ -6,7 +6,12 @@ import { CartDrawer } from "@/components/cart-drawer";
 import { ScrollToTop } from "@/components/scroll-to-top";
 import { PageTransition } from "@/components/page-transition";
 import { LeadAttribution } from "@/components/lead-attribution";
+import { GoogleTagManager } from "@/components/analytics/google-tag-manager";
+import { gtmId } from "@/lib/analytics";
 import "./globals.css";
+
+// GA4 runs inside the GTM container (Dec 21). Vercel Analytics stays beside it.
+const GTM_ID = gtmId(process.env.NEXT_PUBLIC_GTM_ID);
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://yotravelholic.com";
 
@@ -167,6 +172,7 @@ export default function RootLayout({
         <ScrollToTop />
         <LeadAttribution />
         <Analytics />
+        {GTM_ID ? <GoogleTagManager id={GTM_ID} /> : null}
       </body>
     </html>
   );

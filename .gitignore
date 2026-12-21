@@ -43,6 +43,7 @@ next-env.d.ts
 # compiled output for `npm run check:address`
 .address-check
 .growth-check
+.analytics-check
 .unsubscribe-check
 .campaign-check
 .preview-build

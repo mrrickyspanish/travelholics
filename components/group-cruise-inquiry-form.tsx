@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Check, Ship, Sparkles } from 'lucide-react'
 import { appendLeadAttribution } from '@/lib/lead-attribution'
 import { validateGroupInquiryContact } from '@/lib/group-inquiry'
+import { track } from '@/lib/analytics'
 
 const inputClass = 'mt-2 w-full border-0 border-b border-ink/20 bg-transparent px-0 py-3 text-base text-ink outline-none transition placeholder:text-stone/45 focus:border-emerald-mid focus:ring-0'
 const labelClass = 'block text-base font-bold text-ink'
@@ -66,6 +67,7 @@ export default function GroupCruiseInquiryForm() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to send your request.')
+      track('inquiry_submit', { form: 'group_cruise' })
       router.push('/thank-you/group-cruise')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send your request.')
