@@ -23,12 +23,13 @@ Installed Dec 21, 2026 from Mercury's GTM v3 brief. GA4 lives inside the GTM con
 
 ## GA4 and GTM settings (Mercury, verified Dec 22)
 
-GTM v4 is live. Checked from the live container and from real hits, with the site served under its production address and every GA4 hit caught before it left the browser:
+GTM v5 is live (Dec 22). Checked from the live container and from real hits, with the site served under its production address and every GA4 hit caught before it left the browser:
 
 - Tags fire only on the production hostnames or in Debug Mode.
 - GA4 redacts these URL query parameters: `token`, `t`, `e`, `email`, `redirectTo`. A test address carrying all of them reached GA4 as `(redacted)`.
-- User-provided data collection is off in the GA4 property. A form submitted with a made-up email and phone sent no hashed email, phone or address. The Google tag itself still has automatic detection ticked; it does nothing while the property setting is off, and Mercury can untick it too.
+- User-provided data collection is off in the GA4 property. A form submitted with a made-up email and phone sent no hashed email, phone or address. Automatic detection is also unticked in the Google tag (v5).
 - Event tags read `page_path`, `form_id`, `link_url` and `link_text` from the dataLayer. GA4 reserves the name `page_path`, so the tags send it to GA4 as `page_route`.
+- Enhanced measurement Site search is off, so a `?q=` search term (the admin family search) never reaches GA4 as `search_term`. Verified live on the Wizards site Dec 22.
 - The privacy page discloses Google Analytics (RJ's copy, Dec 22).
 
 The code also pushes a cleaned `page_location` and a `virtual_page_view` event on every page. GTM does not use them; redaction covers the raw address instead.
