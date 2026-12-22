@@ -21,16 +21,17 @@ Installed Dec 21, 2026 from Mercury's GTM v3 brief. GA4 lives inside the GTM con
 
 `booking_click` is one listener in the GTM component, so a new planning button counts as long as it links to one of those anchors, or carries `data-booking-cta`.
 
-## GA4 and GTM settings this needs (Mercury)
+## GA4 and GTM settings (Mercury, verified Dec 22)
 
-Read from the live v3 containers on Dec 22. Hostname gating, event names and triggers are right. Still needed before production:
+GTM v4 is live. Checked from the live container and from real hits, with the site served under its production address and every GA4 hit caught before it left the browser:
 
-1. **Redact the query parameters that can carry personal data.** GA4 Admin, Data streams, the web stream, Redact data: turn on URL query parameter redaction for `token`, `t`, `e`, `email` and `redirectTo`. Today only email redaction is on, so these reach GA4 in `page_location`.
-2. **Turn off automatic user-provided data collection.** Both Google tags have it on with automatic detection of emails, phone numbers and addresses on the page. It is not needed for these events. Google tag settings or GA4 Admin, Data collection, User-provided data collection: off.
-3. **Privacy page.** The site's privacy page does not mention analytics, cookies or Google yet. Google Analytics' terms require that disclosure, so it needs a short paragraph before production (copy for RJ's approval).
-4. The event tags read `page_path`, `form_id`, `link_url` and `link_text` from the dataLayer; the code sends exactly those names (Dec 22).
+- Tags fire only on the production hostnames or in Debug Mode.
+- GA4 redacts these URL query parameters: `token`, `t`, `e`, `email`, `redirectTo`. A test address carrying all of them reached GA4 as `(redacted)`.
+- User-provided data collection is off in the GA4 property. A form submitted with a made-up email and phone sent no hashed email, phone or address. The Google tag itself still has automatic detection ticked; it does nothing while the property setting is off, and Mercury can untick it too.
+- Event tags read `page_path`, `form_id`, `link_url` and `link_text` from the dataLayer. GA4 reserves the name `page_path`, so the tags send it to GA4 as `page_route`.
+- The privacy page discloses Google Analytics (RJ's copy, Dec 22).
 
-The code also pushes a cleaned `page_location` and a `virtual_page_view` event on every page. GTM does not use them yet, and does not need to once step 1 is done.
+The code also pushes a cleaned `page_location` and a `virtual_page_view` event on every page. GTM does not use them; redaction covers the raw address instead.
 
 ## Checking a preview
 
