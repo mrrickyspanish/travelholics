@@ -81,7 +81,7 @@ export const ContactForm = () => {
         if (error) console.warn("Supabase insert failed, continuing:", error);
       }
       await sendFormEmail({ formType: "contact", name: fullName, email: formData.email, phone: formData.phone, message: `Destination: ${formData.destination}\nTiming: ${formData.timing}\n\n${inquiryMessage}` });
-      track("inquiry_submit", { form: "contact" });
+      track("inquiry_submit", { form_id: "contact" });
       setIsSuccess(true);
       setFormData(EMPTY_FORM);
       setWebsite("");

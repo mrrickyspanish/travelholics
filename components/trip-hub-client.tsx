@@ -59,7 +59,7 @@ export default function TripHubClient({ trip, cabins, itinerary, deadlines, isLe
     const response = await fetch(`/api/group-trips/${trip.slug}/booking-request`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
     const data = await response.json()
     if (!response.ok) { setBookingError(data.error || 'Unable to submit your request.'); setBookingState('idle'); return }
-    track('booking_request_submit', { already_submitted: Boolean(data.alreadySubmitted) })
+    track('booking_request_submit', { form_id: 'trip_booking', already_submitted: Boolean(data.alreadySubmitted) })
     setBookingResult({
       alreadySubmitted: Boolean(data.alreadySubmitted),
       message: data.message || 'We sent you a confirmation email so there is no wondering what happens next. Yolanda will review your request and follow up.',

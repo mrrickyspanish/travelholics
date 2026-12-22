@@ -67,7 +67,7 @@ export default function GroupCruiseInquiryForm() {
       })
       const data = await response.json()
       if (!response.ok) throw new Error(data.error || 'Unable to send your request.')
-      track('inquiry_submit', { form: 'group_cruise' })
+      track('inquiry_submit', { form_id: 'group_cruise' })
       router.push('/thank-you/group-cruise')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send your request.')

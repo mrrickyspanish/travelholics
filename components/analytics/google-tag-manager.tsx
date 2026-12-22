@@ -41,7 +41,7 @@ export function GoogleTagManager({ id }: { id: string }) {
       if (!el) return;
       const marked = el.dataset.bookingCta as BookingTarget | undefined;
       const target = marked ?? bookingTarget(el.getAttribute("href"));
-      if (target) track("booking_click", { cta_target: target, cta_text: ctaText(el.textContent) });
+      if (target) track("booking_click", { cta_target: target, link_url: el.getAttribute("href") ?? "#booking-request", link_text: ctaText(el.textContent) });
     };
     document.addEventListener("click", onClick, { capture: true });
     return () => document.removeEventListener("click", onClick, { capture: true });

@@ -12,13 +12,13 @@
 
 export type AnalyticsEvents = {
   /** A tap on a planning or booking call to action. */
-  booking_click: { cta_target: BookingTarget; cta_text: string }
+  booking_click: { cta_target: BookingTarget; link_url: string; link_text: string }
   /** A Trip Hub booking request was accepted. */
-  booking_request_submit: { already_submitted: boolean }
+  booking_request_submit: { form_id: 'trip_booking'; already_submitted: boolean }
   /** The homepage planning form or the group cruise form was sent. */
-  inquiry_submit: { form: 'contact' | 'group_cruise' }
+  inquiry_submit: { form_id: 'contact' | 'group_cruise' }
   /** Reserved for the price alert sign-up. That page is not built yet. */
-  alert_signup: { alert_type: string }
+  alert_signup: { form_id: string }
   /** A tap out of /go. */
   go_exit: { link_id: string; link_url: string }
 }
@@ -63,7 +63,7 @@ export function bookingTarget(href: string | null | undefined): BookingTarget | 
   return match[1] === 'start-planning' ? 'start_planning' : (match[1] as BookingTarget)
 }
 
-/** A button's own words, trimmed, for the cta_text parameter. */
+/** A button's own words, trimmed, for the link_text parameter. */
 export function ctaText(text: string | null | undefined): string {
   return (text ?? '').replace(/\s+/g, ' ').trim().slice(0, 60)
 }
@@ -77,7 +77,13 @@ export function pushToDataLayer(entry: Record<string, unknown>) {
 
 /** Send one locked event. Does nothing on the server or when GTM is not installed. */
 export function track<E extends AnalyticsEventName>(event: E, params: AnalyticsEvents[E]) {
-  pushToDataLayer({ event, ...params })
+  pushToDataLayer({ event, ...pagePath(), ...params })
+}
+
+/** The cleaned path of the page the event happened on (GTM's page_path variable). */
+function pagePath(): { page_path?: string } {
+  if (typeof window === 'undefined' || !window.location?.href) return {}
+  return { page_path: cleanPageLocation(window.location.href).page_path }
 }
 
 /**
@@ -97,6 +103,6 @@ export function trackThenLeave<E extends AnalyticsEventName>(event: E, params: A
     left = true
     leave()
   }
-  pushToDataLayer({ event, ...params, eventCallback: go, eventTimeout: 800 })
+  pushToDataLayer({ event, ...pagePath(), ...params, eventCallback: go, eventTimeout: 800 })
   window.setTimeout(go, 900)
 }
